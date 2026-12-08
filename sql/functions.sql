@@ -85,6 +85,10 @@ BEGIN
 
     v_expected_amount := get_booking_cost(p_booking_id);
 
+	IF v_expected_amount IS NULL THEN
+	    RAISE EXCEPTION 'В бронировании % нет номеров, оплата невозможна', p_booking_id;
+	END IF;
+	
     IF p_amount <> v_expected_amount THEN
         RAISE EXCEPTION 'Неверная сумма платежа. Ожидается %, получено %', v_expected_amount, p_amount;
     END IF;
